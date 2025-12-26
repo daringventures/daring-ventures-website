@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daring Ventures invests in US-based companies at the earliest stages of commercialization.">
+    <title>Daring Ventures</title>
+    
+    <!-- v0.2 - Colors & CSS Variables -->
+    <style>
+        /* ================================
+           COLOR SYSTEM
+           ================================ */
+        :root {
+            /* Primary Colors - per spec */
+            --orange: #FF6A35;      /* Logo mark, link hover states, footer link underlines. Nothing else. */
+            --charcoal: #16232D;    /* All text, footer background */
+            --cream: #FDF5F3;       /* Hero and About section backgrounds */
+            --white: #FFFFFF;       /* Header background, Portfolio and Team section backgrounds */
+            
+            /* Semantic aliases */
+            --text-primary: var(--charcoal);
+            --text-inverse: var(--white);
+            --bg-warm: var(--cream);
+            --bg-neutral: var(--white);
+            --bg-dark: var(--charcoal);
+            --accent: var(--orange);
+            
+            /* Dynamic background (for JS transition) */
+            --bg-color: var(--cream);
+        }
+        
+        /* ================================
+           RESET & BASE
+           ================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            transition: background-color 500ms ease;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        /* ================================
+           LAYOUT
+           ================================ */
+        
+        /* Header - always white per spec */
+        header {
+            height: 80px;
+            padding: 0 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--white);
+            box-shadow: 0 1px 0 rgba(22, 35, 45, 0.08);
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px;
+        }
+        
+        /* Hero & About - Cream */
+        #hero,
+        #about {
+            background-color: var(--cream);
+        }
+        
+        /* Portfolio & Team - White */
+        #portfolio,
+        #team {
+            background-color: var(--white);
+        }
+        
+        /* Footer - Charcoal with inverted text */
+        footer {
+            padding: 80px;
+            background-color: var(--charcoal);
+            color: var(--text-inverse);
+        }
+        
+        /* ================================
+           TEMPORARY SKELETON STYLES
+           (will be replaced in later versions)
+           ================================ */
+        #hero {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        #about {
+            min-height: 300px;
+        }
+        
+        #portfolio,
+        #team {
+            min-height: 400px;
+        }
+        
+        footer {
+            min-height: 400px;
+        }
+        
+        /* Placeholder styling */
+        .placeholder {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px dashed currentColor;
+            border-radius: 4px;
+            opacity: 0.5;
+            font-size: 12px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-top: 64px;
+        }
+        
+        h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 48px;
+        }
+        
+        nav {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+        }
+        
+        .portfolio-grid,
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+        }
+        
+        .team-member .photo {
+            width: 160px;
+            height: 160px;
+            background: var(--cream);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            font-size: 12px;
+            color: var(--charcoal);
+            opacity: 0.5;
+        }
+        
+        .team-member h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .team-member .title {
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .team-member .status {
+            color: #22C55E;
+        }
+        
+        .team-member p {
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+        
+        footer p,
+        footer address {
+            margin-bottom: 16px;
+            font-style: normal;
+        }
+        
+        footer .tagline {
+            opacity: 0.6;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER - Fixed, white background -->
+    <header id="header">
+        <div class="logo"><span class="placeholder">Charcoal Lockup</span></div>
+        <nav>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#team">Team</a>
+            <a href="https://substack.com" target="_blank" rel="noopener">Writing</a>
+            <a href="#footer">Contact</a>
+            <a href="https://carta.com" target="_blank" rel="noopener">LP Login</a>
+        </nav>
+    </header>
+    
+    <!-- HERO - Cream background -->
+    <section id="hero" data-bg="#FDF5F3">
+        <span class="placeholder" style="color: var(--orange);">Orange Mark 48px</span>
+        <h1>The tools get cheaper.<br>Knowing what to build never will.</h1>
+    </section>
+    
+    <!-- ABOUT - Cream background (same as hero) -->
+    <section id="about" data-bg="#FDF5F3">
+        <p style="max-width: 720px; font-size: 18px;">Daring Ventures invests in US-based companies at the earliest stages of commercialization. Our focus is B2B & enterprise software for logistics, manufacturing, & workforce.</p>
+    </section>
+    
+    <!-- PORTFOLIO - White background -->
+    <section id="portfolio" data-bg="#FFFFFF">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <strong style="font-size: 20px;">Hostie</strong><br>
+                <span style="font-size: 18px;">AI phone system for restaurants. Built by a second-generation restaurateur.</span>
+            </div>
+            <div class="portfolio-item">
+                <strong style="font-size: 20px;">PraxisPro</strong><br>
+                <span style="font-size: 18px;">Sales coaching for pharma reps. Built by a 15-year pharma sales veteran.</span>
+            </div>
+            <div class="portfolio-item">
+                <strong style="font-size: 20px;">Beagle Labs</strong><br>
+                <span style="font-size: 18px;">AI underwriting for property insurance. Built by a home inspector's son.</span>
+            </div>
+            <div class="portfolio-item">
+                <strong style="font-size: 20px;">Steer</strong><br>
+                <span style="font-size: 18px;">Affiliate platform for experiential brands. Built by a consumer services investor.</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TEAM - White background -->
+    <section id="team" data-bg="#FFFFFF">
+        <h2>Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="photo">[PHOTO]</div>
+                <h3>Joseph Alalou</h3>
+                <p class="title">Co-Founder & General Partner <span class="status">Online ●</span></p>
+                <p>Investment banking at Lazard. Technology and aerospace M&A. Before that, community college three times and washing cars at Enterprise.</p>
+                <p>Founded WACC, which placed 40+ community college students into front-office finance roles.</p>
+                <p>Columbia, BA History.</p>
+                <a href="#" style="font-size: 14px;">LinkedIn →</a>
+            </div>
+            <div class="team-member">
+                <div class="photo">[PHOTO]</div>
+                <h3>Madeline Holman</h3>
+                <p class="title">Co-Founder & General Partner <span class="status">Online ●</span></p>
+                <p>Investing at Cigna Ventures and Touchdown Ventures. Healthcare, telecom, software, proptech. Division I volleyball at Rice.</p>
+                <p>Imperial College London, MSc. Rice, BA Biology.</p>
+                <a href="#" style="font-size: 14px;">LinkedIn →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER - Charcoal background -->
+    <footer id="footer" data-bg="#16232D">
+        <p class="phone" style="font-size: 20px;">(212) XXX-XXXX</p>
+        <p class="fax" style="font-size: 20px;">Fax: (212) XXX-XXXX</p>
+        <p class="email" style="font-size: 16px;">hello@daringventures.vc</p>
+        <address style="font-size: 16px;">
+            Daring Ventures World HQ<br>
+            110 E 25th St<br>
+            New York, NY 10010
+        </address>
+        <div class="social" style="margin: 24px 0;">
+            <span class="placeholder" style="color: var(--white);">LinkedIn</span>
+            <span class="placeholder" style="color: var(--white);">Substack</span>
+        </div>
+        <div class="mark" style="margin: 32px 0;">
+            <span class="placeholder" style="color: var(--white);">White Mark 32px</span>
+        </div>
+        <p class="copyright" style="font-size: 14px;">© 2025 Daring Ventures</p>
+        <p class="tagline">Daring Ventures is a consensus-agnostic firm.</p>
+    </footer>
+    
+</body>
+</html>

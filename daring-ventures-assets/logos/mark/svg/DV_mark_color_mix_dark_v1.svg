@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 120 120">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #16232d;
+      }
+
+      .cls-2 {
+        fill: #ffcf1b;
+      }
+
+      .cls-3 {
+        fill: #ff6a35;
+      }
+
+      .cls-4 {
+        fill: #ff78ff;
+      }
+
+      .cls-5 {
+        fill: #ace313;
+      }
+    </style>
+  </defs>
+  <!-- Generator: Adobe Illustrator 28.7.1, SVG Export Plug-In . SVG Version: 1.2.0 Build 142)  -->
+  <g>
+    <g id="Layer_1">
+      <g>
+        <rect class="cls-1" width="30" height="30"/>
+        <rect class="cls-2" y="30" width="30" height="30"/>
+        <rect class="cls-1" y="60" width="30" height="30"/>
+        <rect class="cls-3" y="90" width="30" height="30"/>
+        <rect class="cls-4" x="30" width="30" height="30"/>
+        <rect class="cls-4" x="30" y="90" width="30" height="30"/>
+        <rect class="cls-5" x="60" width="30" height="30"/>
+        <rect class="cls-5" x="60" y="90" width="30" height="30"/>
+        <rect class="cls-4" x="90" y="30" width="30" height="30"/>
+        <rect class="cls-5" x="90" y="60" width="30" height="30"/>
+      </g>
+    </g>
+  </g>
+</svg>

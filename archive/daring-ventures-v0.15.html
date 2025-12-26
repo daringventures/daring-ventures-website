@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daring Ventures invests in US-based companies at the earliest stages of commercialization.">
+    <title>Daring Ventures</title>
+    
+    <!-- v0.15 - Delicate header, buttery transitions, FT x Notion vibe -->
+    <style>
+        /* ================================
+           FONT FACES
+           ================================ */
+        @font-face {
+            font-family: 'Noe Display';
+            src: url('daring-ventures-assets/fonts/NoeDisplayTrial-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-buch.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-kraftig.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-halbfett.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Berkeley Mono';
+            src: url('daring-ventures-assets/fonts/BerkeleyMono-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        /* ================================
+           COLOR SYSTEM
+           ================================ */
+        :root {
+            /* The "Cover" Color */
+            --bg-hero: #F2E8D5; /* Happy Butter */
+            
+            /* The "Document" Color */
+            --bg-content: #FFFCF9; /* Almost white, tiny hint of warmth */
+            
+            --orange: #FF6A35;
+            --charcoal: #0F0F0F;
+            --cream: var(--bg-hero); /* Default start state */
+            --white: #FFFFFF;
+            --rule: rgba(15, 15, 15, 0.1);
+            
+            --text-primary: var(--charcoal);
+            --text-secondary: rgba(15, 15, 15, 0.6);
+            --text-inverse: var(--white);
+            
+            --font-display: 'Noe Display', Georgia, serif;
+            --font-body: 'Söhne', -apple-system, system-ui, sans-serif;
+            --font-mono: 'Berkeley Mono', 'SF Mono', Consolas, monospace;
+            
+            /* Timing */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+            --duration-fast: 200ms;
+            --duration-normal: 400ms;
+            --duration-slow: 800ms;
+            --duration-glacial: 1200ms;
+            
+            /* Layout */
+            --header-height: 80px;
+            --content-padding: 80px;
+            --section-spacing: 160px;
+        }
+        
+        /* ================================
+           RESET & BASE
+           ================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-hero);
+            transition: background-color 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        img {
+            display: block;
+            max-width: 100%;
+        }
+        
+        ::selection {
+            background: var(--orange);
+            color: var(--white);
+        }
+        
+        /* ================================
+           HEADER - Delicate, barely there
+           ================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 80px;
+            padding: 0 var(--content-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: transparent;
+            border-bottom: 1px solid transparent;
+            
+            /* THE BUTTER: Long, slow, smooth */
+            transition: 
+                height 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                border-bottom-color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .header.scrolled {
+            height: 56px;
+            background-color: var(--bg-content);
+            border-bottom-color: rgba(15, 15, 15, 0.08);
+        }
+        
+        .header__logo a {
+            display: flex;
+            align-items: center;
+            opacity: 1;
+            transition: opacity var(--duration-normal) var(--ease-out);
+        }
+
+        .header__logo a:hover {
+            opacity: 0.5;
+        }
+        
+        .company-name {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 32px; /* Large and confident like Dovetail */
+            letter-spacing: -0.02em;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .header__logo-mark {
+            height: 48px;
+            width: auto;
+            transition: 
+                height 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.3s ease;
+        }
+        
+        .header.scrolled .header__logo-mark {
+            height: 28px;
+        }
+        
+        .header__logo a:hover .header__logo-mark {
+            opacity: 0.6;
+        }
+        
+        .header__nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .header__nav-link {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.01em;
+            color: var(--charcoal);
+            transition: color var(--duration-normal) var(--ease-out);
+        }
+        
+        .header__nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Mobile menu button */
+        .header__menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .header__menu-btn span {
+            display: block;
+            width: 20px;
+            height: 1px;
+            background-color: var(--charcoal);
+            margin: 3px 0;
+            transition: 
+                transform var(--duration-normal) var(--ease-out), 
+                opacity var(--duration-normal) var(--ease-out);
+        }
+
+        .header__menu-btn.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .header__menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .header__menu-btn.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Spacer for fixed header */
+        .header-spacer {
+            height: var(--header-height);
+        }
+        
+        /* ================================
+           SCROLL ANIMATIONS
+           ================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 
+                opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Stagger children */
+        .stagger > * {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: 
+                opacity var(--duration-normal) var(--ease-out),
+                transform var(--duration-normal) var(--ease-out);
+        }
+        
+        .stagger.visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+        .stagger.visible > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+        .stagger.visible > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+        .stagger.visible > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+        .stagger.visible > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+        .stagger.visible > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+        
+        /* ================================
+           LAYOUT
+           ================================ */
+        section {
+            padding: var(--section-spacing) var(--content-padding);
+        }
+
+        /* ================================
+           HERO
+           ================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .hero__headline {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: clamp(48px, 6vw, 72px);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            max-width: 800px;
+            color: var(--charcoal);
+        }
+        
+        /* ================================
+           ABOUT
+           ================================ */
+        #about {
+            padding-top: 0;
+        }
+
+        .about__text {
+            font-size: 19px;
+            line-height: 1.65;
+            max-width: 600px;
+            color: var(--charcoal);
+        }
+        
+        /* ================================
+           SECTION HEADERS
+           ================================ */
+        .section-header {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        /* ================================
+           PORTFOLIO
+           ================================ */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 48px;
+            max-width: 720px;
+        }
+
+        .portfolio-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .portfolio-item__name {
+            display: block;
+            margin-bottom: 6px;
+        }
+        
+        .portfolio-item__name a {
+            font-weight: 500;
+            font-size: 17px;
+            transition: color var(--duration-normal) var(--ease-out);
+        }
+
+        .portfolio-item__name a:hover {
+            color: var(--orange);
+        }
+
+        .portfolio-item__desc {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        /* ================================
+           TEAM
+           ================================ */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            max-width: 800px;
+        }
+
+        .team-member__photo {
+            width: 120px;
+            height: 120px;
+            background: var(--rule);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .team-member__photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter var(--duration-slow) var(--ease-out);
+        }
+        
+        .team-member:hover .team-member__photo img {
+            filter: grayscale(0%);
+        }
+
+        .team-member__name {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .team-member__title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .team-member__bio {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .team-member__link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            transition: color var(--duration-normal) var(--ease-out);
+            margin-top: 8px;
+        }
+
+        .team-member__link:hover {
+            color: var(--orange);
+        }
+
+        /* ================================
+           CONTACT
+           ================================ */
+        .contact-content {
+            max-width: 480px;
+        }
+
+        .contact-phone {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+        
+        .contact-email {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .contact-email a {
+            transition: color var(--duration-normal) var(--ease-out);
+        }
+
+        .contact-email a:hover {
+            color: var(--orange);
+        }
+
+        .contact-address {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-style: normal;
+        }
+
+        /* Copy feedback */
+        [data-copy] {
+            cursor: pointer;
+            position: relative;
+        }
+
+        [data-copy]::after {
+            content: 'Copied';
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-left: 12px;
+            font-family: var(--font-body);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--orange);
+            opacity: 0;
+            transition: opacity var(--duration-fast) var(--ease-out);
+            white-space: nowrap;
+        }
+
+        [data-copy].copied::after {
+            opacity: 1;
+        }
+
+        /* ================================
+           FOOTER
+           ================================ */
+        .footer {
+            padding: 80px var(--content-padding);
+            background-color: var(--charcoal);
+            color: var(--text-inverse);
+        }
+
+        .footer__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer__left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .footer__mark img {
+            width: 24px;
+            height: auto;
+            opacity: 0.4;
+        }
+
+        .footer__text {
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.4;
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer__social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            color: var(--white);
+            opacity: 0.4;
+            transition: opacity var(--duration-normal) var(--ease-out);
+        }
+
+        .footer__social-link:hover {
+            opacity: 1;
+        }
+
+        .footer__social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* ================================
+           RESPONSIVE
+           ================================ */
+        @media (max-width: 768px) {
+            :root {
+                --content-padding: 32px;
+                --section-spacing: 100px;
+            }
+
+            .header__menu-btn {
+                display: flex;
+            }
+
+            .header__nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 32px;
+                gap: 20px;
+                background-color: var(--white);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity var(--duration-normal) var(--ease-out);
+            }
+
+            .header__nav.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .header__nav-link {
+                font-size: 16px;
+                color: var(--text-primary);
+            }
+
+            .portfolio-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                gap: 48px;
+            }
+
+            .footer__inner {
+                flex-direction: column;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --content-padding: 24px;
+                --header-height: 52px;
+            }
+
+            .header__logo img {
+                height: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header" id="header">
+        <div class="header__logo">
+            <a href="#hero">
+                <img src="daring-ventures-assets/logos/mark/svg/DV_mark_charcoal.svg" alt="Daring Ventures" class="header__logo-mark">
+            </a>
+        </div>
+        <nav class="header__nav" id="nav">
+            <a href="#portfolio" class="header__nav-link">Portfolio</a>
+            <a href="#team" class="header__nav-link">Team</a>
+            <a href="https://substack.com" target="_blank" rel="noopener" class="header__nav-link">Writing</a>
+            <a href="#contact" class="header__nav-link">Contact</a>
+        </nav>
+        <button class="header__menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <div class="header-spacer"></div>
+    
+    <section id="hero" data-bg="#F2E8D5">
+        <h1 class="hero__headline reveal">Tools get cheaper.<br>Knowing what to do doesn't.</h1>
+    </section>
+    
+    <section id="about" data-bg="#FFFCF9">
+        <p class="about__text reveal">Daring Ventures invests in US-based companies at the earliest stages of commercialization. Our focus is B2B software for logistics, manufacturing, and workforce.</p>
+    </section>
+    
+    <section id="portfolio" data-bg="#FFFCF9">
+        <h2 class="section-header reveal">Portfolio</h2>
+        <div class="portfolio-grid stagger">
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.gethostie.com" target="_blank" rel="noopener">Hostie</a></span>
+                <span class="portfolio-item__desc">AI phone system for restaurants</span>
+            </article>
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.praxispro.ai" target="_blank" rel="noopener">PraxisPro</a></span>
+                <span class="portfolio-item__desc">Sales coaching for pharma reps</span>
+            </article>
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.beaglelabs.ai" target="_blank" rel="noopener">Beagle Labs</a></span>
+                <span class="portfolio-item__desc">AI underwriting for property insurance</span>
+            </article>
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.steercampaigns.com" target="_blank" rel="noopener">Steer</a></span>
+                <span class="portfolio-item__desc">Affiliate platform for experiential brands</span>
+            </article>
+        </div>
+    </section>
+    
+    <section id="team" data-bg="#FFFCF9">
+        <h2 class="section-header reveal">Team</h2>
+        <div class="team-grid stagger">
+            <article class="team-member">
+                <div class="team-member__photo"></div>
+                <h3 class="team-member__name">Joseph Alalou</h3>
+                <p class="team-member__title">Co-Founder & General Partner</p>
+                <p class="team-member__bio">Investment banking at Lazard. Technology and aerospace M&A. Before that, community college three times and washing cars at Enterprise.</p>
+                <p class="team-member__bio">Founded WACC, which placed 40+ community college students into front-office finance roles.</p>
+                <a href="#" class="team-member__link">LinkedIn →</a>
+            </article>
+            <article class="team-member">
+                <div class="team-member__photo"></div>
+                <h3 class="team-member__name">Madeline Holman</h3>
+                <p class="team-member__title">Co-Founder & General Partner</p>
+                <p class="team-member__bio">Investing at Cigna Ventures and Touchdown Ventures. Healthcare, telecom, software, proptech.</p>
+                <p class="team-member__bio">Division I volleyball at Rice. Imperial College London, MSc.</p>
+                <a href="#" class="team-member__link">LinkedIn →</a>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact" data-bg="#FFFCF9">
+        <h2 class="section-header reveal">Contact</h2>
+        <div class="contact-content reveal">
+            <p class="contact-email"><a href="mailto:hello@daringventures.vc" data-copy="hello@daringventures.vc">hello@daringventures.vc</a></p>
+            <address class="contact-address">
+                110 E 25th St<br>
+                New York, NY 10010
+            </address>
+        </div>
+    </section>
+
+    <footer id="footer" class="footer" data-bg="#1a1a1a">
+        <div class="footer__inner">
+            <div class="footer__left">
+                <div class="footer__mark">
+                    <img src="daring-ventures-assets/logos/mark/svg/DV_mark_white.svg" alt="" aria-hidden="true">
+                </div>
+                <p class="footer__text">© 2025 Daring Ventures</p>
+            </div>
+            <div class="footer__social">
+                <a href="https://linkedin.com/company/daringventures" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://substack.com/@daringventures" target="_blank" rel="noopener" class="footer__social-link" aria-label="Substack">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ================================
+            // HEADER SCROLL (Simple toggle, CSS does the glide)
+            // ================================
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }, { passive: true });
+
+            // ================================
+            // BACKGROUND COLOR TRANSITIONS
+            // ================================
+            const sections = document.querySelectorAll('[data-bg]');
+            
+            const bgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        document.body.style.backgroundColor = entry.target.dataset.bg;
+                    }
+                });
+            }, {
+                threshold: 0,
+                rootMargin: '-40% 0px -40% 0px'
+            });
+
+            sections.forEach(section => bgObserver.observe(section));
+
+            // ================================
+            // REVEAL ANIMATIONS
+            // ================================
+            const reveals = document.querySelectorAll('.reveal, .stagger');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -60px 0px'
+            });
+
+            reveals.forEach(el => revealObserver.observe(el));
+
+            // ================================
+            // COPY TO CLIPBOARD
+            // ================================
+            document.querySelectorAll('[data-copy]').forEach(el => {
+                el.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const text = el.dataset.copy;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        el.classList.add('copied');
+                        setTimeout(() => el.classList.remove('copied'), 1500);
+                    } catch (err) {
+                        const textarea = document.createElement('textarea');
+                        textarea.value = text;
+                        textarea.style.position = 'fixed';
+                        textarea.style.opacity = '0';
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        el.classList.add('copied');
+                        setTimeout(() => el.classList.remove('copied'), 1500);
+                    }
+                });
+            });
+
+            // ================================
+            // MOBILE MENU
+            // ================================
+            const menuBtn = document.getElementById('menu-btn');
+            const nav = document.getElementById('nav');
+
+            menuBtn.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('open');
+                menuBtn.classList.toggle('active');
+                menuBtn.setAttribute('aria-expanded', isOpen);
+            });
+
+            nav.querySelectorAll('.header__nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    menuBtn.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
+

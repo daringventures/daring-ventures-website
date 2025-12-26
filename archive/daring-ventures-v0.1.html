@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daring Ventures invests in US-based companies at the earliest stages of commercialization.">
+    <title>Daring Ventures</title>
+    
+    <!-- v0.1 - Skeleton Structure -->
+    <style>
+        /* Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+        }
+        
+        /* Temporary skeleton styles for visualization */
+        section {
+            min-height: 50vh;
+            padding: 80px;
+            border: 1px dashed #ccc;
+        }
+        
+        section::before {
+            content: attr(id);
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        
+        header {
+            height: 80px;
+            border: 1px dashed #ccc;
+            padding: 0 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        footer {
+            min-height: 400px;
+            padding: 80px;
+            border: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER - Fixed, white background -->
+    <header id="header">
+        <div class="logo">[Charcoal Lockup]</div>
+        <nav>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#team">Team</a>
+            <a href="https://substack.com" target="_blank" rel="noopener">Writing</a>
+            <a href="#footer">Contact</a>
+            <a href="https://carta.com" target="_blank" rel="noopener">LP Login</a>
+        </nav>
+    </header>
+    
+    <!-- HERO - Cream background -->
+    <section id="hero" data-bg="#FDF5F3">
+        <p>[Orange Mark]</p>
+        <h1>The tools get cheaper.<br>Knowing what to build never will.</h1>
+    </section>
+    
+    <!-- ABOUT - Cream background (same as hero) -->
+    <section id="about" data-bg="#FDF5F3">
+        <p>Daring Ventures invests in US-based companies at the earliest stages of commercialization. Our focus is B2B & enterprise software for logistics, manufacturing, & workforce.</p>
+    </section>
+    
+    <!-- PORTFOLIO - White background -->
+    <section id="portfolio" data-bg="#FFFFFF">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <strong>Hostie</strong><br>
+                AI phone system for restaurants. Built by a second-generation restaurateur.
+            </div>
+            <div class="portfolio-item">
+                <strong>PraxisPro</strong><br>
+                Sales coaching for pharma reps. Built by a 15-year pharma sales veteran.
+            </div>
+            <div class="portfolio-item">
+                <strong>Beagle Labs</strong><br>
+                AI underwriting for property insurance. Built by a home inspector's son.
+            </div>
+            <div class="portfolio-item">
+                <strong>Steer</strong><br>
+                Affiliate platform for experiential brands. Built by a consumer services investor.
+            </div>
+        </div>
+    </section>
+    
+    <!-- TEAM - White background -->
+    <section id="team" data-bg="#FFFFFF">
+        <h2>Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="photo">[PHOTO]</div>
+                <h3>Joseph Alalou</h3>
+                <p class="title">Co-Founder & General Partner <span class="status">Online ●</span></p>
+                <p>Investment banking at Lazard. Technology and aerospace M&A. Before that, community college three times and washing cars at Enterprise.</p>
+                <p>Founded WACC, which placed 40+ community college students into front-office finance roles.</p>
+                <p>Columbia, BA History.</p>
+                <a href="#">LinkedIn →</a>
+            </div>
+            <div class="team-member">
+                <div class="photo">[PHOTO]</div>
+                <h3>Madeline Holman</h3>
+                <p class="title">Co-Founder & General Partner <span class="status">Online ●</span></p>
+                <p>Investing at Cigna Ventures and Touchdown Ventures. Healthcare, telecom, software, proptech. Division I volleyball at Rice.</p>
+                <p>Imperial College London, MSc. Rice, BA Biology.</p>
+                <a href="#">LinkedIn →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER - Charcoal background -->
+    <footer id="footer" data-bg="#16232D">
+        <p class="phone">(212) XXX-XXXX</p>
+        <p class="fax">Fax: (212) XXX-XXXX</p>
+        <p class="email">hello@daringventures.vc</p>
+        <address>
+            Daring Ventures World HQ<br>
+            110 E 25th St<br>
+            New York, NY 10010
+        </address>
+        <div class="social">
+            [LinkedIn] [Substack]
+        </div>
+        <div class="mark">[White Mark]</div>
+        <p class="copyright">© 2025 Daring Ventures</p>
+        <p class="tagline">Daring Ventures is a consensus-agnostic firm.</p>
+    </footer>
+    
+</body>
+</html>

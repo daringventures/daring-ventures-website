@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daring Ventures invests in US-based companies at the earliest stages of commercialization.">
+    <title>Daring Ventures</title>
+    
+    <!-- v0.14 - Final -->
+    <style>
+        /* ================================
+           FONT FACES
+           ================================ */
+        @font-face {
+            font-family: 'Noe Display';
+            src: url('daring-ventures-assets/fonts/NoeDisplayTrial-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-buch.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-kraftig.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-halbfett.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Berkeley Mono';
+            src: url('daring-ventures-assets/fonts/BerkeleyMono-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        /* ================================
+           COLOR SYSTEM
+           ================================ */
+        :root {
+            --orange: #FF6A35;
+            --charcoal: #16232D;
+            --cream: #FDF5F3;
+            --white: #FFFFFF;
+            
+            --text-primary: var(--charcoal);
+            --text-inverse: var(--white);
+            --bg-color: var(--cream);
+            
+            --font-display: 'Noe Display', Georgia, serif;
+            --font-body: 'Söhne', system-ui, sans-serif;
+            --font-mono: 'Berkeley Mono', 'SF Mono', Consolas, monospace;
+            
+            /* Layout */
+            --header-height: 80px;
+            --content-padding: 80px;
+            --section-spacing: 160px;
+            --max-content-width: 1200px;
+        }
+        
+        /* ================================
+           RESET & BASE
+           ================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            transition: background-color 500ms ease;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        img {
+            display: block;
+            max-width: 100%;
+        }
+        
+        /* ================================
+           HEADER - v0.4 focus
+           ================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            padding: 0 var(--content-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--white);
+            box-shadow: 0 1px 0 rgba(22, 35, 45, 0.08);
+        }
+        
+        .header__logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header__logo img {
+            height: 24px;
+            width: auto;
+        }
+        
+        .header__logo a {
+            display: flex;
+            align-items: center;
+            transition: opacity 150ms ease;
+        }
+
+        .header__logo a:hover {
+            opacity: 0.7;
+        }
+        
+        .header__nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .header__nav-link {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--text-primary);
+            transition: color 150ms ease;
+        }
+        
+        .header__nav-link:hover {
+            color: var(--orange);
+        }
+
+        /* Mobile menu button */
+        .header__menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .header__menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--charcoal);
+            margin: 3px 0;
+            transition: transform 200ms ease, opacity 200ms ease;
+        }
+
+        .header__menu-btn.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .header__menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .header__menu-btn.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Spacer for fixed header */
+        .header-spacer {
+            height: var(--header-height);
+        }
+        
+        /* ================================
+           TYPOGRAPHY CLASSES
+           ================================ */
+        .headline-hero {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 48px;
+            line-height: 1.15;
+        }
+        
+        .section-header {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .body-text {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        
+        .company-name {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 20px;
+            line-height: 1.3;
+        }
+
+        .contact-phone {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 1.3;
+        }
+        
+        .contact-email {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        /* ================================
+           LAYOUT
+           ================================ */
+        section {
+            padding: var(--content-padding);
+        }
+        
+        #hero,
+        #about {
+            background-color: var(--cream);
+        }
+        
+        #portfolio,
+        #team,
+        #contact {
+            background-color: var(--white);
+        }
+
+        /* ================================
+           SECTION SPECIFICS
+           ================================ */
+
+        /* HERO */
+        #hero {
+            min-height: calc(100vh - var(--header-height));
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero__mark {
+            width: 48px;
+            height: auto;
+        }
+
+        .hero__headline {
+            margin-top: 64px;
+            max-width: 720px;
+        }
+        
+        /* ABOUT */
+        #about {
+            padding-top: 0;
+            padding-bottom: var(--section-spacing);
+        }
+
+        .about__text {
+            max-width: 720px;
+        }
+        
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        /* PORTFOLIO */
+        #portfolio {
+            padding-top: var(--section-spacing);
+            padding-bottom: var(--section-spacing);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            max-width: 720px;
+        }
+
+        .portfolio-item {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .portfolio-item__name {
+            font-weight: 600;
+            font-size: 20px;
+            line-height: 1.3;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-item__name a {
+            text-decoration: none;
+            transition: color 150ms ease;
+        }
+
+        .portfolio-item__name a:hover {
+            color: var(--orange);
+            text-decoration: underline;
+        }
+
+        .portfolio-item__desc {
+            font-weight: 400;
+        }
+
+        /* TEAM */
+        #team {
+            padding-top: 0;
+            padding-bottom: var(--section-spacing);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 64px;
+            max-width: 720px;
+        }
+
+        /* CONTACT */
+        #contact {
+            padding-top: 0;
+            padding-bottom: var(--section-spacing);
+        }
+
+        .contact-content {
+            max-width: 720px;
+        }
+
+        .contact-content p,
+        .contact-content address {
+            margin-bottom: 16px;
+            font-style: normal;
+        }
+
+        .contact-address {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .contact-content a {
+            transition: color 150ms ease;
+        }
+
+        .contact-content a:hover {
+            color: var(--orange);
+        }
+
+        /* Copy-to-clipboard */
+        [data-copy] {
+            cursor: pointer;
+            position: relative;
+        }
+
+        [data-copy]::after {
+            content: 'Copied!';
+            position: absolute;
+            left: 0;
+            top: 100%;
+            margin-top: 4px;
+            padding: 4px 8px;
+            background: var(--charcoal);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 12px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 150ms ease;
+            white-space: nowrap;
+        }
+
+        [data-copy].copied::after {
+            opacity: 1;
+        }
+
+        /* TEAM MEMBER */
+        .team-member__photo {
+            width: 160px;
+            height: 160px;
+            background: var(--cream);
+            border-radius: 0;
+            margin-bottom: 32px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--charcoal);
+            opacity: 0.5;
+        }
+
+        .team-member__photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.25);
+        }
+
+        .team-member__name {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .team-member__title {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .team-member__bio {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .team-member__link {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color 150ms ease;
+        }
+
+        .team-member__link:hover {
+            color: var(--orange);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: var(--content-padding);
+            background-color: var(--charcoal);
+            color: var(--text-inverse);
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .footer__social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+            opacity: 0.6;
+            transition: opacity 150ms ease;
+        }
+
+        .footer__social-link:hover {
+            opacity: 1;
+        }
+
+        .footer__social-link svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .footer__mark {
+            margin-bottom: 48px;
+        }
+
+        .footer__mark img {
+            width: 32px;
+            height: auto;
+        }
+
+        .footer__copyright {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .footer__tagline {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.4;
+            opacity: 0.6;
+        }
+
+        /* ================================
+           RESPONSIVE - Tablet (768px)
+           ================================ */
+        @media (max-width: 768px) {
+            :root {
+                --content-padding: 40px;
+                --section-spacing: 100px;
+            }
+
+            .header__menu-btn {
+                display: flex;
+            }
+
+            .header__nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 40px;
+                gap: 24px;
+                background-color: var(--white);
+                transform: translateX(100%);
+                transition: transform 300ms ease;
+            }
+
+            .header__nav.open {
+                transform: translateX(0);
+            }
+
+            .header__nav-link {
+                font-size: 18px;
+            }
+
+            .headline-hero {
+                font-size: 36px;
+            }
+
+            .hero__headline {
+                margin-top: 48px;
+            }
+
+            .team-member__name {
+                font-size: 20px;
+            }
+        }
+
+        /* ================================
+           RESPONSIVE - Mobile (480px)
+           ================================ */
+        @media (max-width: 480px) {
+            :root {
+                --content-padding: 24px;
+                --section-spacing: 80px;
+                --header-height: 64px;
+            }
+
+            .header__logo img {
+                height: 20px;
+            }
+
+            .headline-hero {
+                font-size: 28px;
+            }
+
+            .hero__mark {
+                width: 36px;
+            }
+
+            .hero__headline {
+                margin-top: 32px;
+            }
+
+            .section-header {
+                font-size: 12px;
+                margin-bottom: 32px;
+            }
+
+            .body-text {
+                font-size: 16px;
+            }
+
+            .portfolio-item__name {
+                font-size: 18px;
+            }
+
+            .portfolio-item__desc {
+                font-size: 16px;
+            }
+
+            .team-member__photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .team-member__name {
+                font-size: 18px;
+            }
+
+            .team-member__title,
+            .team-member__bio {
+                font-size: 14px;
+            }
+
+            .contact-phone {
+                font-size: 18px;
+            }
+
+            .contact-email {
+                font-size: 14px;
+            }
+
+            .footer__social {
+                margin-bottom: 32px;
+            }
+
+            .footer__mark {
+                margin-bottom: 32px;
+            }
+
+            .footer__mark img {
+                width: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER - Fixed, white background -->
+    <header class="header">
+        <div class="header__logo">
+            <a href="#hero">
+                <img src="daring-ventures-assets/logos/lockup/svg/Daring_Ventures_charcoal.svg" alt="Daring Ventures" height="24">
+            </a>
+        </div>
+        <nav class="header__nav" id="nav">
+            <a href="#portfolio" class="header__nav-link">Portfolio</a>
+            <a href="#team" class="header__nav-link">Team</a>
+            <a href="https://substack.com" target="_blank" rel="noopener" class="header__nav-link">Writing</a>
+            <a href="#contact" class="header__nav-link">Contact</a>
+            <a href="https://carta.com" target="_blank" rel="noopener" class="header__nav-link">LP Login</a>
+        </nav>
+        <button class="header__menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+    
+    <!-- Spacer for fixed header -->
+    <div class="header-spacer"></div>
+    
+    <!-- HERO -->
+    <section id="hero" data-bg="#FDF5F3">
+        <img
+            src="daring-ventures-assets/logos/mark/svg/DV_mark_orange.svg"
+            alt=""
+            class="hero__mark"
+            width="48"
+            aria-hidden="true"
+        >
+        <h1 class="headline-hero hero__headline">The tools get cheaper.<br>Knowing what to build never will.</h1>
+    </section>
+    
+    <!-- ABOUT -->
+    <section id="about" data-bg="#FDF5F3">
+        <p class="body-text about__text">Daring Ventures invests in US-based companies at the earliest stages of commercialization. Our focus is B2B & enterprise software for logistics, manufacturing, & workforce.</p>
+    </section>
+    
+    <!-- PORTFOLIO -->
+    <section id="portfolio" data-bg="#FFFFFF">
+        <h2 class="section-header">Portfolio</h2>
+        <div class="portfolio-grid">
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.gethostie.com" target="_blank" rel="noopener">Hostie</a></span>
+                <span class="portfolio-item__desc">AI phone system for restaurants. Built by a second-generation restaurateur.</span>
+            </article>
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.praxispro.ai" target="_blank" rel="noopener">PraxisPro</a></span>
+                <span class="portfolio-item__desc">Sales coaching for pharma reps. Built by a 15-year pharma sales veteran.</span>
+            </article>
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.beaglelabs.ai" target="_blank" rel="noopener">Beagle Labs</a></span>
+                <span class="portfolio-item__desc">AI underwriting for property insurance. Built by a home inspector's son.</span>
+            </article>
+            <article class="portfolio-item">
+                <span class="portfolio-item__name"><a href="https://www.steercampaigns.com" target="_blank" rel="noopener">Steer</a></span>
+                <span class="portfolio-item__desc">Affiliate platform for experiential brands. Built by a consumer services investor.</span>
+            </article>
+        </div>
+    </section>
+    
+    <!-- TEAM -->
+    <section id="team" data-bg="#FFFFFF">
+        <h2 class="section-header">Team</h2>
+        <div class="team-grid">
+            <article class="team-member">
+                <div class="team-member__photo">[PHOTO]</div>
+                <h3 class="team-member__name">Joseph Alalou</h3>
+                <p class="team-member__title">Co-Founder & General Partner</p>
+                <p class="team-member__bio">Investment banking at Lazard. Technology and aerospace M&A. Before that, community college three times and washing cars at Enterprise.</p>
+                <p class="team-member__bio">Founded WACC, which placed 40+ community college students into front-office finance roles.</p>
+                <p class="team-member__bio">Columbia, BA History.</p>
+                <a href="#" class="team-member__link">LinkedIn →</a>
+            </article>
+            <article class="team-member">
+                <div class="team-member__photo">[PHOTO]</div>
+                <h3 class="team-member__name">Madeline Holman</h3>
+                <p class="team-member__title">Co-Founder & General Partner</p>
+                <p class="team-member__bio">Investing at Cigna Ventures and Touchdown Ventures. Healthcare, telecom, software, proptech. Division I volleyball at Rice.</p>
+                <p class="team-member__bio">Imperial College London, MSc. Rice, BA Biology.</p>
+                <a href="#" class="team-member__link">LinkedIn →</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" data-bg="#FFFFFF">
+        <h2 class="section-header">Contact</h2>
+        <div class="contact-content">
+            <p class="contact-phone">(212) XXX-XXXX</p>
+            <p class="contact-email"><a href="mailto:hello@daringventures.vc" data-copy="hello@daringventures.vc">hello@daringventures.vc</a></p>
+            <address class="contact-address">
+                Daring Ventures World HQ<br>
+                110 E 25th St<br>
+                New York, NY 10010
+            </address>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="footer" data-bg="#16232D">
+        <div class="footer__social">
+            <a href="https://linkedin.com/company/daringventures" target="_blank" rel="noopener" class="footer__social-link" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+            <a href="https://substack.com/@daringventures" target="_blank" rel="noopener" class="footer__social-link" aria-label="Substack">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="footer__mark">
+            <img src="daring-ventures-assets/logos/mark/svg/DV_mark_white.svg" alt="" width="32" aria-hidden="true">
+        </div>
+        <p class="footer__copyright">© 2025 Daring Ventures</p>
+        <p class="footer__tagline">Daring Ventures is a consensus-agnostic firm.</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Background color transitions
+            const sections = document.querySelectorAll('[data-bg]');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bgColor = entry.target.dataset.bg;
+                        document.body.style.backgroundColor = bgColor;
+                    }
+                });
+            }, {
+                threshold: 0,
+                rootMargin: '-50% 0px -50% 0px'
+            });
+
+            sections.forEach(section => observer.observe(section));
+
+            // Copy-to-clipboard
+            document.querySelectorAll('[data-copy]').forEach(el => {
+                el.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const text = el.dataset.copy;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        el.classList.add('copied');
+                        setTimeout(() => el.classList.remove('copied'), 1500);
+                    } catch (err) {
+                        // Fallback for older browsers
+                        const textarea = document.createElement('textarea');
+                        textarea.value = text;
+                        textarea.style.position = 'fixed';
+                        textarea.style.opacity = '0';
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        el.classList.add('copied');
+                        setTimeout(() => el.classList.remove('copied'), 1500);
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const nav = document.getElementById('nav');
+
+            menuBtn.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('open');
+                menuBtn.classList.toggle('active');
+                menuBtn.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Close menu when clicking nav links
+            nav.querySelectorAll('.header__nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    menuBtn.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daring Ventures invests in US-based companies at the earliest stages of commercialization.">
+    <title>Daring Ventures</title>
+    
+    <!-- v0.4 - Header with nav -->
+    <style>
+        /* ================================
+           FONT FACES
+           ================================ */
+        @font-face {
+            font-family: 'Noe Display';
+            src: url('daring-ventures-assets/fonts/NoeDisplayTrial-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-buch.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-kraftig.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Söhne';
+            src: url('daring-ventures-assets/fonts/test-soehne-halbfett.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Berkeley Mono';
+            src: url('daring-ventures-assets/fonts/BerkeleyMono-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        /* ================================
+           COLOR SYSTEM
+           ================================ */
+        :root {
+            --orange: #FF6A35;
+            --charcoal: #16232D;
+            --cream: #FDF5F3;
+            --white: #FFFFFF;
+            
+            --text-primary: var(--charcoal);
+            --text-inverse: var(--white);
+            --bg-color: var(--cream);
+            
+            --font-display: 'Noe Display', Georgia, serif;
+            --font-body: 'Söhne', system-ui, sans-serif;
+            --font-mono: 'Berkeley Mono', 'SF Mono', Consolas, monospace;
+            
+            /* Layout */
+            --header-height: 80px;
+            --content-padding: 80px;
+            --max-content-width: 1200px;
+        }
+        
+        /* ================================
+           RESET & BASE
+           ================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            transition: background-color 500ms ease;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        img {
+            display: block;
+            max-width: 100%;
+        }
+        
+        /* ================================
+           HEADER - v0.4 focus
+           ================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            padding: 0 var(--content-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--white);
+            box-shadow: 0 1px 0 rgba(22, 35, 45, 0.08);
+        }
+        
+        .header__logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header__logo img {
+            height: 24px;
+            width: auto;
+        }
+        
+        .header__logo a {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header__nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .header__nav-link {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--text-primary);
+            transition: color 150ms ease;
+        }
+        
+        .header__nav-link:hover {
+            color: var(--orange);
+        }
+        
+        /* Spacer for fixed header */
+        .header-spacer {
+            height: var(--header-height);
+        }
+        
+        /* ================================
+           TYPOGRAPHY CLASSES
+           ================================ */
+        .headline-hero {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 48px;
+            line-height: 1.15;
+        }
+        
+        .section-header {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .body-text {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        
+        .company-name {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 20px;
+            line-height: 1.3;
+        }
+        
+        .team-name {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 1.3;
+        }
+        
+        .team-title {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .team-bio {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .footer-text {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .contact-phone {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 1.3;
+        }
+        
+        .contact-email {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .status-indicator {
+            font-family: var(--font-mono);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1;
+        }
+        
+        .tagline {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.4;
+            opacity: 0.6;
+        }
+        
+        .copyright {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .link-arrow {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1;
+        }
+        
+        /* ================================
+           LAYOUT
+           ================================ */
+        section {
+            padding: var(--content-padding);
+        }
+        
+        #hero,
+        #about {
+            background-color: var(--cream);
+        }
+        
+        #portfolio,
+        #team {
+            background-color: var(--white);
+        }
+        
+        footer {
+            padding: var(--content-padding);
+            background-color: var(--charcoal);
+            color: var(--text-inverse);
+        }
+        
+        /* ================================
+           SECTION SPECIFICS
+           ================================ */
+        #hero {
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        #hero .headline-hero {
+            margin-top: 64px;
+        }
+        
+        #about {
+            min-height: auto;
+            padding-bottom: 160px;
+        }
+        
+        #about p {
+            max-width: 720px;
+        }
+        
+        .section-header {
+            margin-bottom: 48px;
+        }
+        
+        .portfolio-grid,
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+        }
+        
+        .portfolio-item .company-name {
+            margin-bottom: 4px;
+        }
+        
+        .team-member .photo {
+            width: 160px;
+            height: 160px;
+            background: var(--cream);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            font-size: 12px;
+            color: var(--charcoal);
+            opacity: 0.5;
+        }
+        
+        .team-member .team-name {
+            margin-bottom: 8px;
+        }
+        
+        .team-member .team-title {
+            margin-bottom: 16px;
+        }
+        
+        .team-member .team-bio {
+            margin-bottom: 16px;
+        }
+        
+        .status-indicator {
+            color: #22C55E;
+            margin-left: 8px;
+        }
+        
+        footer p,
+        footer address {
+            margin-bottom: 16px;
+            font-style: normal;
+        }
+        
+        footer .social {
+            margin: 24px 0;
+        }
+        
+        footer .mark {
+            margin: 32px 0;
+        }
+        
+        /* Placeholder styling */
+        .placeholder {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px dashed currentColor;
+            border-radius: 4px;
+            opacity: 0.5;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER - Fixed, white background -->
+    <header class="header">
+        <div class="header__logo">
+            <a href="#hero">
+                <img src="daring-ventures-assets/logos/lockup/svg/Daring_Ventures_charcoal.svg" alt="Daring Ventures" height="24">
+            </a>
+        </div>
+        <nav class="header__nav">
+            <a href="#portfolio" class="header__nav-link">Portfolio</a>
+            <a href="#team" class="header__nav-link">Team</a>
+            <a href="https://substack.com" target="_blank" rel="noopener" class="header__nav-link">Writing</a>
+            <a href="#footer" class="header__nav-link">Contact</a>
+            <a href="https://carta.com" target="_blank" rel="noopener" class="header__nav-link">LP Login</a>
+        </nav>
+    </header>
+    
+    <!-- Spacer for fixed header -->
+    <div class="header-spacer"></div>
+    
+    <!-- HERO -->
+    <section id="hero" data-bg="#FDF5F3">
+        <span class="placeholder" style="color: var(--orange);">Orange Mark 48px</span>
+        <h1 class="headline-hero">The tools get cheaper.<br>Knowing what to build never will.</h1>
+    </section>
+    
+    <!-- ABOUT -->
+    <section id="about" data-bg="#FDF5F3">
+        <p class="body-text">Daring Ventures invests in US-based companies at the earliest stages of commercialization. Our focus is B2B & enterprise software for logistics, manufacturing, & workforce.</p>
+    </section>
+    
+    <!-- PORTFOLIO -->
+    <section id="portfolio" data-bg="#FFFFFF">
+        <h2 class="section-header">Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <p class="company-name">Hostie</p>
+                <p class="body-text">AI phone system for restaurants. Built by a second-generation restaurateur.</p>
+            </div>
+            <div class="portfolio-item">
+                <p class="company-name">PraxisPro</p>
+                <p class="body-text">Sales coaching for pharma reps. Built by a 15-year pharma sales veteran.</p>
+            </div>
+            <div class="portfolio-item">
+                <p class="company-name">Beagle Labs</p>
+                <p class="body-text">AI underwriting for property insurance. Built by a home inspector's son.</p>
+            </div>
+            <div class="portfolio-item">
+                <p class="company-name">Steer</p>
+                <p class="body-text">Affiliate platform for experiential brands. Built by a consumer services investor.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TEAM -->
+    <section id="team" data-bg="#FFFFFF">
+        <h2 class="section-header">Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="photo">[PHOTO]</div>
+                <h3 class="team-name">Joseph Alalou</h3>
+                <p class="team-title">Co-Founder & General Partner <span class="status-indicator">Online ●</span></p>
+                <p class="team-bio">Investment banking at Lazard. Technology and aerospace M&A. Before that, community college three times and washing cars at Enterprise.</p>
+                <p class="team-bio">Founded WACC, which placed 40+ community college students into front-office finance roles.</p>
+                <p class="team-bio">Columbia, BA History.</p>
+                <a href="#" class="link-arrow">LinkedIn →</a>
+            </div>
+            <div class="team-member">
+                <div class="photo">[PHOTO]</div>
+                <h3 class="team-name">Madeline Holman</h3>
+                <p class="team-title">Co-Founder & General Partner <span class="status-indicator">Online ●</span></p>
+                <p class="team-bio">Investing at Cigna Ventures and Touchdown Ventures. Healthcare, telecom, software, proptech. Division I volleyball at Rice.</p>
+                <p class="team-bio">Imperial College London, MSc. Rice, BA Biology.</p>
+                <a href="#" class="link-arrow">LinkedIn →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer id="footer" data-bg="#16232D">
+        <p class="contact-phone">(212) XXX-XXXX</p>
+        <p class="contact-phone">Fax: (212) XXX-XXXX</p>
+        <p class="contact-email">hello@daringventures.vc</p>
+        <address class="footer-text">
+            Daring Ventures World HQ<br>
+            110 E 25th St<br>
+            New York, NY 10010
+        </address>
+        <div class="social">
+            <span class="placeholder" style="color: var(--white);">LinkedIn</span>
+            <span class="placeholder" style="color: var(--white);">Substack</span>
+        </div>
+        <div class="mark">
+            <span class="placeholder" style="color: var(--white);">White Mark 32px</span>
+        </div>
+        <p class="copyright">© 2025 Daring Ventures</p>
+        <p class="tagline">Daring Ventures is a consensus-agnostic firm.</p>
+    </footer>
+    
+</body>
+</html>
